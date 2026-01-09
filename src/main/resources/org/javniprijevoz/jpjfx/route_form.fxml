@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.javniprijevoz.jpjfx.controllers.RouteController"
+      spacing="15" alignment="TOP_CENTER">
+
+    <padding>
+        <Insets top="20" right="25" bottom="20" left="25"/>
+    </padding>
+
+    <Label text="DODAVANJE NOVE RUTE"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+            <ColumnConstraints minWidth="250" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Polazište*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="startStationField" promptText="npr. Glavni kolodvor"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Odredište*:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="endStationField" promptText="npr. Zračna luka"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Udaljenost (km)*:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="distanceField" promptText="npr. 12.5"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Vozilo*:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="vehicleComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Datum*:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="dateField" promptText="dd.MM.yyyy"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Vrijeme*:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="timeField" promptText="HH:mm"
+                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c; -fx-font-weight: bold;"
+           visible="false" wrapText="true" maxWidth="350"/>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="SPREMI" fx:id="saveButton" onAction="#handleSave"
+                style="-fx-font-weight: bold; -fx-padding: 8 25;
+                       -fx-background-color: #27ae60; -fx-text-fill: white;"/>
+        <Button text="ODUSTANI" fx:id="cancelButton" onAction="#handleCancel"
+                style="-fx-padding: 8 25; -fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label text="* Obavezna polja" style="-fx-font-style: italic; -fx-text-fill: #7f8c8d;"/>
+
+</VBox>

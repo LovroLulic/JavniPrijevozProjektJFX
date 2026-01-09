@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="500.0" style="-fx-background-color: linear-gradient(to bottom right, #2c3e50, #4a6491);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.javniprijevoz.jpjfx.controllers.LoginController">
+
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+
+
+
+    <!-- Naslov -->
+    <Label text="Praćenje Javnog Prijevoza" textAlignment="CENTER">
+        <font>
+            <Font name="System Bold" size="28.0" />
+        </font>
+        <VBox.margin>
+            <Insets bottom="30.0" />
+        </VBox.margin>
+        <style>
+            -fx-text-fill: white;
+            -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 1);
+        </style>
+    </Label>
+
+    <!-- Forma za prijavu -->
+    <VBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: rgba(255, 255, 255, 0.9);                  -fx-background-radius: 10;                  -fx-padding: 25;">
+
+        <Label style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Korisničko ime:">
+            <VBox.margin>
+                <Insets bottom="5.0" />
+            </VBox.margin>
+        </Label>
+
+        <TextField fx:id="usernameField" prefWidth="300.0" promptText="Unesite korisničko ime" style="-fx-font-size: 14px;">
+            <VBox.margin>
+                <Insets bottom="15.0" />
+            </VBox.margin>
+        </TextField>
+
+        <Label style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Lozinka:">
+            <VBox.margin>
+                <Insets bottom="5.0" />
+            </VBox.margin>
+        </Label>
+
+        <PasswordField fx:id="passwordField" prefWidth="300.0" promptText="Unesite lozinku" style="-fx-font-size: 14px;">
+            <VBox.margin>
+                <Insets bottom="25.0" />
+            </VBox.margin>
+        </PasswordField>
+
+        <!-- Gumbi -->
+        <HBox alignment="CENTER" spacing="20.0">
+            <Button fx:id="loginButton" defaultButton="true" onAction="#handleLogin" style="-fx-font-weight: bold;                            -fx-font-size: 14px;                            -fx-padding: 10 30;                            -fx-background-color: #27ae60;                            -fx-text-fill: white;                            -fx-background-radius: 5;" text="PRIJAVA">
+                <HBox.margin>
+                    <Insets />
+                </HBox.margin>
+            </Button>
+
+            <Button onAction="#handleExit" style="-fx-font-size: 14px;                            -fx-padding: 10 30;                            -fx-background-color: #e74c3c;                            -fx-text-fill: white;                            -fx-background-radius: 5;" text="IZLAZ">
+                <HBox.margin>
+                    <Insets />
+                </HBox.margin>
+            </Button>
+        </HBox>
+
+        <!-- Label za greške (sakriven po defaultu) -->
+        <Label fx:id="errorLabel" maxWidth="300.0" style="-fx-text-fill: #e74c3c;                       -fx-font-weight: bold;                       -fx-wrap-text: true;" text="" visible="false">
+            <VBox.margin>
+                <Insets top="15.0" />
+            </VBox.margin>
+        </Label>
+
+    </VBox>
+
+    <!-- Footer -->
+    <Label style="-fx-text-fill: rgba(255,255,255,0.7);                   -fx-font-style: italic;                   -fx-font-size: 12px;" text="Sustav Za Pracenje Javnog Prijevoza, 2026, JAVA, TVZ">
+        <VBox.margin>
+            <Insets top="20.0" />
+        </VBox.margin>
+    </Label>
+
+</VBox>
