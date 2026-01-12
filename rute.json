@@ -1,0 +1,64 @@
+[ {
+  "vehicle" : {
+    "type" : "Tramvaj",
+    "registration" : "ZG19055A",
+    "type" : "Tramvaj",
+    "color" : "Plava",
+    "year" : 2019
+  },
+  "date" : [ 2025, 12, 23 ],
+  "time" : "19:04",
+  "pocetnastanica" : "Velika Gorica",
+  "krajnastanica" : "Aerodrom",
+  "kilometers" : 6.24,
+  "cjenik" : {
+    "cijena" : 2.00,
+    "studentskaCijena" : 1.00,
+    "umirovljenickaCijena" : 1.5,
+    "nocnaCijena" : 4.5,
+    "studentskaNocna" : 2.5,
+    "umirovljenickaNocna" : 3
+  }
+}, {
+  "vehicle" : {
+    "type" : "Tramvaj",
+    "registration" : "ZG01045C",
+    "type" : "Tramvaj",
+    "color" : "Bijela",
+    "year" : 2023
+  },
+  "date" : [ 2025, 9, 12 ],
+  "time" : "18:45",
+  "pocetnastanica" : "Glavni Kolodvor",
+  "krajnastanica" : "Vrapce",
+  "kilometers" : 8.5,
+  "cjenik" : {
+    "cijena" : 2.00,
+    "studentskaCijena" : 1.00,
+    "umirovljenickaCijena" : 1.5,
+    "nocnaCijena" : 4.5,
+    "studentskaNocna" : 2.5,
+    "umirovljenickaNocna" : 3
+  }
+}, {
+  "vehicle" : {
+    "type" : "Tramvaj",
+    "registration" : "ZG01045F",
+    "type" : "Tramvaj",
+    "color" : "Roza",
+    "year" : 2023
+  },
+  "date" : [ 2026, 1, 31 ],
+  "time" : "12:35",
+  "pocetnastanica" : "Precko",
+  "krajnastanica" : "Borongaj",
+  "kilometers" : 9.24,
+  "cjenik" : {
+    "cijena" : 2.00,
+    "studentskaCijena" : 1.00,
+    "umirovljenickaCijena" : 1.5,
+    "nocnaCijena" : 4.5,
+    "studentskaNocna" : 2.5,
+    "umirovljenickaNocna" : 3
+  }
+} ]
