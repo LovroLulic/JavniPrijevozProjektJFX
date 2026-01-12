@@ -54,7 +54,6 @@ public class VehicleController {
             String color = colorField.getText().trim();
             int year = Integer.parseInt(yearField.getText().trim());
 
-            // Provjeri postoji li već vozilo s tom registracijom
             if (Main.getVozilaManager().voziloPostoji(registration)) {
                 showError("Vozilo s tom registracijom već postoji!");
                 return;
@@ -70,7 +69,6 @@ public class VehicleController {
 
             // Dodaj vozilo u manager
             Main.getVozilaManager().dodajVozilo(newVehicle);
-            Main.getVozilaManager().spremiVozila();
 
             DialogUtils.showInfoDialog("Uspjeh", "Vozilo uspješno dodano!");
             closeWindow();

@@ -1,5 +1,6 @@
 package org.javniprijevoz.jpjfx.controllers;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,6 +15,7 @@ import org.javniprijevoz.jpjfx.entities.Route;
 import org.javniprijevoz.jpjfx.entities.User;
 import org.javniprijevoz.jpjfx.entities.Vehicle;
 import org.javniprijevoz.jpjfx.services.BackupData;
+import org.javniprijevoz.jpjfx.services.RuteManager;
 import org.javniprijevoz.jpjfx.services.SerializationService;
 import org.javniprijevoz.jpjfx.utils.DialogUtils;
 
@@ -48,8 +50,10 @@ public class MainController {
         int brojVozila = Main.getVozilaManager().getSvaVozila().size();
         int brojRuta = Main.getRuteManager().getSveRute().size();
 
-        vehicleCountLabel.setText("Broj vozila: " + brojVozila);
-        routeCountLabel.setText("Broj ruta: " + brojRuta);
+        Platform.runLater(() -> {
+            vehicleCountLabel.setText("Broj vozila: " + brojVozila);
+            routeCountLabel.setText("Broj ruta: " + brojRuta);
+        });
     }
     // ========== SEARCH METHODS ==========
 
@@ -112,20 +116,21 @@ public class MainController {
 
     @FXML
     private void showVehicleAvailability() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/availability.fxml"));
-            Parent root = loader.load();
+        StringBuilder report = new StringBuilder("=== DOSTUPNOST VOZILA ===\n\n");
+        List<Vehicle> svaVozila = Main.getVozilaManager().getSvaVozila();
+        List<Route> sveRute = Main.getRuteManager().getSveRute();
 
-            Stage stage = new Stage();
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setTitle("Dostupnost vozila");
-            stage.setScene(new Scene(root, 600, 400));
-            stage.show();
+        for (Vehicle v : svaVozila) {
+            boolean isUsed = sveRute.stream()
+                    .anyMatch(ruta -> ruta.getVehicle().getRegistration().trim()
+                            .equalsIgnoreCase(v.getRegistration().trim()));
 
-        } catch (IOException e) {
-            DialogUtils.showInfoDialog("Dostupnost vozila",
-                    "Funkcionalnost u izradi...");
+            report.append(v.getRegistration())
+                    .append(" (").append(v.getType()).append(")")
+                    .append(isUsed ? " - ❌ NEDOSTUPAN (Na ruti)\n" : " - ✅ DOSTUPAN\n");
         }
+
+        DialogUtils.showInfoDialog("Dostupnost vozila", report.toString());
     }
 
     // ========== REPORTS ==========
@@ -269,20 +274,23 @@ public class MainController {
         if (confirm) {
             try {
                 BackupData restoredData = SerializationService.ucitajBackup();
-
                 if (restoredData != null) {
                     Main.getVozilaManager().osvjeziPodatke(restoredData.getVehicles());
                     Main.getRuteManager().osvjeziPodatke(restoredData.getRoutes());
 
-                    DialogUtils.showInfoDialog("Vraćanje", "Podaci vraćeni iz backup-a!");
-                    updateStatus("Podaci vraćeni");
-                } else {
+                    // MANDATORY: Save the restored memory data back to JSON files immediately
+                    Main.getVozilaManager().spremiVozila();
+                    Main.getRuteManager().spremiRute();
+
+                    DialogUtils.showInfoDialog("Vraćanje", "Podaci vraćeni i spremljeni!");
+                }else {
                     DialogUtils.showErrorDialog("Greška", "Backup datoteka nije pronađena");
                 }
             } catch (Exception e) {
                 DialogUtils.showErrorDialog("Greška", "Ne mogu vratiti podatke: " + e.getMessage());
             }
         }
+        refreshStats();
     }
 
     @FXML
@@ -291,7 +299,7 @@ public class MainController {
                 "Želite li izaći iz programa?");
 
         if (confirm) {
-            System.exit(0);
+            Platform.exit();
         }
     }
 
@@ -300,7 +308,7 @@ public class MainController {
         DialogUtils.showInfoDialog("O programu",
                 "Praćenje Javnog Prijevoza v1.0\n" +
                         "JavaFX aplikacija\n" +
-                        "© 2024 Student");
+                        "2026 Lovro Lulic");
     }
 
     // ========== HELPER METHODS ==========

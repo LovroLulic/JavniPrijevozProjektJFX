@@ -97,6 +97,11 @@ public class RouteController {
                 return;
             }
 
+            if (!vehicle.isAvailable()) {
+                showError("Vozilo s registracijom " + registration + " je već na ruti!");
+                return;
+            }
+
             // Kreiranje nove rute
             Route newRoute = Route.builder(vehicle, date)
                     .time(time)
