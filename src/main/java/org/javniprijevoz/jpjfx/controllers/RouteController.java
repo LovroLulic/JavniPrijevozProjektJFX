@@ -116,7 +116,6 @@ public class RouteController {
             Main.getRuteManager().getSveRute().add(newRoute);
             Main.getRuteManager().spremiRute();
 
-// POZIV ZA SPREMANJE U DATOTEKU (ključno!)
             Main.getRuteManager().spremiRute();
 
             DialogUtils.showInfoDialog("Uspjeh", "Ruta uspješno dodana!");
