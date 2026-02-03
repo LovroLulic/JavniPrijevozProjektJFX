@@ -278,7 +278,6 @@ public class MainController {
                     Main.getVozilaManager().osvjeziPodatke(restoredData.getVehicles());
                     Main.getRuteManager().osvjeziPodatke(restoredData.getRoutes());
 
-                    // MANDATORY: Save the restored memory data back to JSON files immediately
                     Main.getVozilaManager().spremiVozila();
                     Main.getRuteManager().spremiRute();
 
