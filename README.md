@@ -3,7 +3,6 @@
 A JavaFX desktop app for managing public transport vehicles and routes.
 I made it for my Java course at TVZ. The app itself is in Croatian.
 
-<!-- screenshots go here -->
 
 ## What it does
 
